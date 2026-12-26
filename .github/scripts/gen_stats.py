@@ -214,6 +214,19 @@ def num(v):
     return "—" if v is None else f"{v:,}".replace(",", " ")
 
 
+MONTHS = {
+    "fr": ("janvier", "février", "mars", "avril", "mai", "juin", "juillet",
+           "août", "septembre", "octobre", "novembre", "décembre"),
+    "en": ("January", "February", "March", "April", "May", "June", "July",
+           "August", "September", "October", "November", "December"),
+}
+
+
+def long_date(day, language):
+    number = "1er" if language == "fr" and day.day == 1 else day.day
+    return f"{number} {MONTHS[language][day.month - 1]} {day.year}"
+
+
 TEXT = {
     "fr": {
         "activity": "Activité GitHub", "unavailable": "Non disponibles",
@@ -241,27 +254,34 @@ def render(s, mobile=False, language="fr"):
     # Embedded fonts keep SVG <img> rendering independent of external requests.
     fonts = Path(__file__).resolve().parents[2] / "assets/fonts"
     faces = "\n".join(
-        f"@font-face{{font-family:'{family}';src:url(data:font/woff2;base64,"
+        f"@font-face{{font-family:'{family}';font-weight:{weight};src:url(data:font/woff2;base64,"
         f"{base64.b64encode((fonts / filename).read_bytes()).decode()}) format('woff2')}}"
-        for family, filename in [("Inter", "inter-400.woff2"),
-                                 ("IBM Plex Mono", "ibm-plex-mono-400.woff2")]
+        for family, weight, filename in [
+            ("Inter", 400, "inter-400.woff2"),
+            ("Inter", 600, "inter-600-latin.woff2"),
+            ("IBM Plex Mono", 400, "ibm-plex-mono-400.woff2")]
     )
     width = 420 if mobile else 820
     langs = " · ".join(s["langs"]) or text["unavailable"]
     lang_rows = textwrap.wrap(langs, width=33 if mobile else 76)
-    height = (430 if mobile else 318) + 24 * len(lang_rows)
     summary = text.get(s.get("summary"), text["summary"])
+    if s.get("date"):  # brand rule: every published figure carries its date
+        summary += f' · {long_date(s["date"], language)}'
+    # The date does not fit beside the summary at 420 px: it takes its own line.
+    summary_rows = summary.split(" · ") if mobile else [summary]
+    shift = 24 * (len(summary_rows) - 1)
+    height = (430 if mobile else 318) + 24 * len(lang_rows) + shift
     metrics = list(zip(text["metrics"], ("commits", "stars", "prs", "issues", "repos", "followers")))
     rows = []
     for i, (label, key) in enumerate(metrics):
         x = 28 if mobile or i % 2 == 0 else 434
-        y = 110 + 42 * (i if mobile else i // 2)
+        y = 110 + shift + 42 * (i if mobile else i // 2)
         right = width - 28 if mobile or i % 2 else 386
         rows.append(
             f'<text x="{x}" y="{y}" class="label">{escape(label)}</text>'
             f'<text x="{right}" y="{y}" text-anchor="end" class="value">{num(s[key])}</text>'
         )
-    loc_y = 376 if mobile else 264
+    loc_y = (376 if mobile else 264) + shift
     loc = num(s["loc_net"])
     delta = f'+{num(s["loc_add"])} / −{num(s["loc_del"])}'
     rows.append(f'<text x="28" y="{loc_y - 28}" class="label">{escape(text["lines"])}</text>')
@@ -269,6 +289,8 @@ def render(s, mobile=False, language="fr"):
     rows.append(f'<text x="{width - 28}" y="{loc_y}" text-anchor="end" class="label">{delta}</text>')
     for i, row in enumerate(lang_rows):
         rows.append(f'<text x="28" y="{loc_y + 46 + 24 * i}" class="label">{escape(row)}</text>')
+    summary_svg = "".join(f'<text x="28" y="{68 + 24 * i}" class="label">{escape(row)}</text>'
+                          for i, row in enumerate(summary_rows))
     login = escape(s["login"])
     description = escape(f"{summary}. " + "; ".join(
         f"{label} : {num(s[key])}" for label, key in metrics
@@ -278,22 +300,23 @@ def render(s, mobile=False, language="fr"):
   <desc id="desc">{description}</desc>
   <style>
     {faces}
-    .page {{ fill:#F8F7F4 }}
+    /* youkyi-brand tokens: yk-surface, yk-border, yk-text, yk-text-muted. */
+    .page {{ fill:#FFFFFF; stroke:#E2DED6 }}
     .heading,.value {{ fill:#1A1816 }}
     .label {{ fill:#57534C }}
     .heading,.label {{ font-family:'Inter',sans-serif; font-weight:400 }}
-    .heading {{ font-size:24px }}
+    .heading {{ font-size:24px; font-weight:600; letter-spacing:-.01em }}
     .label {{ font-size:18px }}
     .value {{ font-family:'IBM Plex Mono',monospace; font-size:22px }}
     @media (prefers-color-scheme:dark) {{
-      .page {{ fill:#191715 }}
-      .heading,.value {{ fill:#F2F0EC }}
-      .label {{ fill:#B5AFA6 }}
+      .page {{ fill:#1C1A18; stroke:#2F2C28 }}
+      .heading,.value {{ fill:#EDEAE4 }}
+      .label {{ fill:#BAB4AA }}
     }}
   </style>
-  <rect width="{width}" height="{height}" rx="16" class="page" />
+  <rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="16" class="page" />
   <text x="28" y="40" class="heading">{text['activity']} · {login}</text>
-  <text x="28" y="68" class="label">{escape(summary)}</text>
+  {summary_svg}
   {"".join(rows)}
 </svg>
 '''
@@ -319,6 +342,8 @@ def main():
         if bool(os.environ.get("GH_TOKEN"))
         else "public activity summary"
     )
+    if token and not args.sample:
+        data["date"] = datetime.datetime.now(datetime.timezone.utc).date()
     output = Path(args.out)
     output.parent.mkdir(parents=True, exist_ok=True)
     for language in TEXT:

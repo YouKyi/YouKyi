@@ -1,4 +1,5 @@
 """Offline check: run with python .github/scripts/test_stats.py."""
+import datetime
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -26,7 +27,12 @@ for sample in (False, True):
             assert all(label in text for label in labels['metrics'])
             assert '@font-face' in svg and 'data:font/woff2;base64,' in svg
             assert 'prefers-color-scheme:dark' in svg
-            assert not any(old in svg for old in ('Gradient', 'feGaussianBlur', '#BF00FF'))
+            assert not any(old in svg for old in ('Gradient', 'feGaussianBlur', '#BF00FF',
+                                              '#D6470D', '#FF6A2E'))
+
+dated = dict(placeholder('YouKyi', sample=True), date=datetime.date(2026, 8, 1))
+assert '1er août 2026' in render(dated, language='fr')
+assert '1 August 2026' in render(dated, language='en')
 
 # The CI command must fetch once, then write all four cards from that result.
 with TemporaryDirectory() as directory:

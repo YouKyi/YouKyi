@@ -1,49 +1,58 @@
-<!-- Identity: git/youkyi-brand · brand.md 1.0.0 · matte neutrals, restrained orange. -->
+<!-- Identity: youkyi-brand, identity 4. Keep in step with README.fr.md. -->
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/header-en-mobile.svg" />
+  <img src="assets/header-en.svg" alt="youkyi · Managed services, infrastructure and security" width="100%" />
+</picture>
 
 **English** · [Français](README.fr.md)
 
-<img src="assets/header-en.svg" alt="youkyi_ · Infra &amp; Security" width="100%" />
+# Alexandre Agasseau
 
-## Alexandre Agasseau · @YouKyi
+Independent systems, network & cyber administrator · France, remote
 
-I'm an independent systems administrator. I work on infrastructure and defensive security: Linux, containers, networking, identity and PKI.
+Here I publish the tools and configurations I build around PKI, containers and self-hosting.
 
-I automate, harden and document. Here, I share my configurations and projects around self-hosting.
+[Contact me](mailto:contact+github@youkyi.fr) · [youkyi.fr](https://youkyi.fr) · [LinkedIn](https://www.linkedin.com/in/alexandreagasseau/) · [X](https://x.com/rc_youkyi)
 
-[Contact me](mailto:contact+github@youkyi.fr) · [LinkedIn](https://www.linkedin.com/in/alexandreagasseau/) · [X](https://x.com/rc_youkyi) · [PGP key](pgp/contact-pub.asc)
+## Projects
 
-## Focus areas
+| Project | What it does |
+| :--- | :--- |
+| [pki-toolbox](https://github.com/YouKyi/pki-toolbox) | Decodes certificates, CSRs, chains and CRLs, converts formats and issues self-signed certificates. Everything is parsed in the browser. [Open the demo](https://pki-toolbox.youkyi.net) |
+| [X-to-Markdown](https://github.com/YouKyi/X-to-Markdown) | Firefox extension that exports an X thread to Markdown, locally. |
+| [pbs-backup](https://github.com/YouKyi/pbs-backup) | Bash scripts that send encrypted backups of Linux machines to Proxmox Backup Server. |
+| [authentik-css](https://github.com/YouKyi/authentik-css) | CSS theme for the Authentik login page and application library. |
+| [docker-pelican](https://github.com/YouKyi/docker-pelican) | Docker Compose deployment of Pelican Panel, with or without a reverse proxy. |
+| [traefik-archi](https://github.com/YouKyi/traefik-archi) | Interactive diagram of a Zero Trust architecture built on Traefik. [Open the diagram](https://youkyi.github.io/traefik-archi/) |
 
-- **Systems & containers** — Linux, virtualization, Docker and Kubernetes.
-- **Automation** — reproducible configuration, administration and updates.
-- **Defensive security** — hardening, web protection, VPNs and access control.
-- **Identity & PKI** — IAM, certificates and chains of trust.
+## Contributions and articles
+
+- **authentik**: the scope mapping that recent Outline versions need to accept a login. [Read #23259](https://github.com/goauthentik/authentik/pull/23259)
+- **qui**: a wider Grafana dashboard for qBittorrent instances. [Read #2803](https://github.com/autobrr/qui/pull/2803)
+- **Data-Shield IPv4 Blocklist**: the guide to load the list into a UniFi firewall. [Read #34](https://github.com/duggytuxy/Data-Shield_IPv4_Blocklist/pull/34)
+- **IT-Connect**: [my articles, in French](https://www.it-connect.fr/author/alexandre-agasseau/)
 
 ## Tools
 
-| Domain | Stack |
+What I work with. My lab covers mail, identity, security and networking.
+
+| Area | Tools |
 | :--- | :--- |
-| Systems & virtualization | Debian, Ubuntu, Proxmox, TrueNAS |
+| Systems and virtualization | Debian, Ubuntu, Proxmox, TrueNAS |
 | Containers | Docker, Kubernetes |
 | Automation | Ansible, Rudder, Renovate |
-| Networking & web protection | Traefik, WireGuard, NetBird, UniFi, BunkerWeb |
-| Identity & security | Authentik, step-ca, Wazuh, Splunk |
-| Languages & data | Bash, Python, Go, PostgreSQL |
-
-## Self-hosting
-
-My lab is where I work on mail, identity, security and networking.
-
-- **Mail** — Stalwart, Proton Mail; DKIM, DMARC, MTA-STS and DANE.
-- **Identity** — Authentik, OIDC, OAuth 2.0, SAML and LDAPS.
-- **Security** — Wazuh, step-ca, BunkerWeb and Vault.
-- **Networking** — Traefik, Nginx, WireGuard, NetBird and UniFi.
+| Networking and web protection | Traefik, Nginx, BunkerWeb, WireGuard, NetBird, UniFi |
+| Identity and PKI | Authentik, step-ca, Vault |
+| Detection | Wazuh, Splunk |
+| Mail | Stalwart, Proton Mail, with DKIM, DMARC, MTA-STS and DANE |
+| Languages and data | Bash, Python, Go, PostgreSQL |
 
 ## GitHub activity
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/stats-en-mobile.svg" />
-  <img src="assets/stats-en.svg" alt="YouKyi's GitHub activity: contributions, public repositories and languages. Updated by GitHub Actions." width="100%" />
+  <img src="assets/stats-en.svg" alt="YouKyi's GitHub activity: contributions, public repositories and languages, with the date of the count." width="100%" />
 </picture>
 
 <details>
@@ -57,6 +66,11 @@ My lab is where I work on mail, identity, security and networking.
 
 </details>
 
-<br />
+## Write to me encrypted
 
-<img src="assets/footer-en.svg" alt="youkyi_ · Infra &amp; Security" width="100%" />
+[My PGP key](pgp/contact-pub.asc) is in this repository. Check its fingerprint before using it:
+
+```console
+$ gpg --show-keys --fingerprint contact-pub.asc
+14E6 CB6A 7AC9 A2A7 7D99  66D7 2F57 5662 4680 8979
+```

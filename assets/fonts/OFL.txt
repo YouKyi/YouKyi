@@ -1,8 +1,8 @@
 Inter: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
-Poppins: Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
 IBM Plex Mono: Copyright 2017 IBM Corp. All rights reserved.
 
-Files copied unchanged from git/youkyi-brand/design-system/assets/fonts.
+Files taken from youkyi-brand. inter-600-latin.woff2 and the fonts embedded in
+the header SVGs are subsets of the Inter files in design-system/project/fonts.
 SVGs embed these fonts to avoid external requests in GitHub image rendering.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
