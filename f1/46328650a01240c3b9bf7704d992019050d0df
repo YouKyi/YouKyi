@@ -1,0 +1,33 @@
+assets/header-en-mobile.svg
+  s_08e80c6daf7b61::t_de6eb6d1b2e546 10-16,18-19,25
+  s_08e80c6daf7b61::t_12c1af359adbcc 6
+  s_08e80c6daf7b61::t_3442f4df0099e3 3-4,8-9,17,27
+assets/header-en.svg
+  s_08e80c6daf7b61::t_de6eb6d1b2e546 10-16,18-19,25
+  s_08e80c6daf7b61::t_12c1af359adbcc 6-7,26
+  s_08e80c6daf7b61::t_11a0535c05e603 3-4,8-9,17,27
+assets/header.svg
+  s_08e80c6daf7b61::t_de6eb6d1b2e546 10-16,18-19,25
+  s_08e80c6daf7b61::t_12c1af359adbcc 6-7,26
+  s_08e80c6daf7b61::t_07101f7ef4ddc1 3-4,8-9,17,27
+assets/header-mobile.svg
+  s_08e80c6daf7b61::t_12c1af359adbcc 6
+  s_08e80c6daf7b61::t_de6eb6d1b2e546 10-16,18-19,25
+  s_08e80c6daf7b61::t_ecc26817136240 3-4,8-9,17,27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f146328650a01240c3b9bf7704d992019050d0df",
+  "prompts": {},
+  "sessions": {
+    "s_08e80c6daf7b61": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "54902bc0-6b2d-4a94-aa4c-92fa378bc6fa",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
