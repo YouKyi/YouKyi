@@ -1,0 +1,50 @@
+.github/workflows/snake.yml
+  s_08e80c6daf7b61::t_d4bdc0c4927977 32-33
+assets/header-mobile.svg
+  s_08e80c6daf7b61::t_d4bdc0c4927977 1-15
+AGENTS.md
+  s_08e80c6daf7b61::t_d4bdc0c4927977 3-7
+assets/fonts/OFL.txt
+  s_08e80c6daf7b61::t_d23a5bc16bc986 4-5
+README.fr.md
+  s_08e80c6daf7b61::t_5284b052984220 1-6,10,12,14,16,18-27,29,31-34,38-40,42,45-49,55,69-71,73-76
+assets/header-en.svg
+  s_08e80c6daf7b61::t_d4bdc0c4927977 1-3,5-6,8-11,13-14
+.github/scripts/gen_stats.py
+  s_08e80c6daf7b61::t_d4bdc0c4927977 217-229,257,259-262,268-269,303-304,308,312-314,317,345-346
+  s_08e80c6daf7b61::t_d23a5bc16bc986 270-273,278,284,292-293,319
+assets/stats-mobile.svg
+  s_08e80c6daf7b61::t_d23a5bc16bc986 1,22,24-25
+  s_08e80c6daf7b61::t_d4bdc0c4927977 3,5-9,13,17-19
+assets/header.svg
+  s_08e80c6daf7b61::t_d4bdc0c4927977 1-3,5-6,8-11,13-14
+assets/stats-en-mobile.svg
+  s_08e80c6daf7b61::t_d4bdc0c4927977 3,5-9,13,17-19
+  s_08e80c6daf7b61::t_d23a5bc16bc986 1,22,24-25
+.github/scripts/test_stats.py
+  s_08e80c6daf7b61::t_d4bdc0c4927977 2,30-35
+README.md
+  s_08e80c6daf7b61::t_5284b052984220 1-6,10,12,14,16,18-27,29,31-34,38-40,42,45-49,55,69-71,73-76
+assets/stats-en.svg
+  s_08e80c6daf7b61::t_d4bdc0c4927977 3,5-9,13,17-19,22,24
+assets/stats.svg
+  s_08e80c6daf7b61::t_d4bdc0c4927977 3,5-9,13,17-19,22,24
+assets/header-en-mobile.svg
+  s_08e80c6daf7b61::t_d4bdc0c4927977 1-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "413bf3b8fc04431caaf83f3fbc7766186296babb",
+  "prompts": {},
+  "sessions": {
+    "s_08e80c6daf7b61": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "54902bc0-6b2d-4a94-aa4c-92fa378bc6fa",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "AGASSEAU Alexandre <alexandre.agasseau@youkyi.fr>"
+    }
+  }
+}
